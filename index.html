@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IrisWyn — Handcrafted with Soul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --plum:    #6B3A6B;
+    --rose:    #C47FA0;
+    --blush:   #F2D7E3;
+    --lavender:#E8D5F0;
+    --cream:   #FDF6F0;
+    --mist:    #F7EFF7;
+    --ink:     #2C1A2E;
+    --mid:     #7A5C7A;
+    --light:   #B89AB8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(253,246,240,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196,127,160,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; letter-spacing: 0.12em;
+    color: var(--plum); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--mid); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--plum); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem 6rem;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--rose);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--plum); margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--rose); }
+  .hero-sub {
+    font-size: 0.95rem; font-weight: 300; line-height: 1.8;
+    color: var(--mid); max-width: 380px; margin-bottom: 3rem;
+  }
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 0.9rem 2.2rem;
+    background: var(--plum); color: white;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--rose); transform: translateY(-2px); }
+  .btn-outline {
+    padding: 0.9rem 2.2rem;
+    background: transparent; color: var(--plum);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; text-decoration: none;
+    border: 1px solid var(--plum); cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { background: var(--plum); color: white; transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--lavender) 0%, var(--blush) 60%, var(--mist) 100%);
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+  }
+  .orb1 { width: 380px; height: 380px; top: 10%; left: 10%;
+    background: radial-gradient(circle, rgba(196,127,160,0.35) 0%, transparent 70%); }
+  .orb2 { width: 260px; height: 260px; bottom: 15%; right: 5%;
+    background: radial-gradient(circle, rgba(107,58,107,0.25) 0%, transparent 70%);
+    animation-delay: -3s; }
+  .orb3 { width: 180px; height: 180px; top: 50%; left: 40%;
+    background: radial-gradient(circle, rgba(242,215,227,0.6) 0%, transparent 70%);
+    animation-delay: -5s; }
+
+  .hero-visual-text {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 9rem; font-weight: 300; font-style: italic;
+    color: rgba(107,58,107,0.08); white-space: nowrap;
+    letter-spacing: -0.02em; user-select: none;
+  }
+
+  .floating-tag {
+    position: absolute; background: white;
+    padding: 0.8rem 1.2rem; border-radius: 2px;
+    box-shadow: 0 8px 32px rgba(107,58,107,0.12);
+    font-size: 0.78rem; color: var(--ink);
+    animation: float 6s ease-in-out infinite;
+  }
+  .floating-tag span { display: block; font-size: 1.1rem; margin-bottom: 0.2rem; }
+  .tag1 { top: 20%; right: 15%; animation-delay: -1s; }
+  .tag2 { bottom: 25%; left: 12%; animation-delay: -4s; }
+  .tag3 { top: 55%; right: 10%; animation-delay: -2s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-16px); }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--plum); color: white;
+    padding: 0.9rem 0; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem; white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    opacity: 0.85; flex-shrink: 0;
+  }
+  .marquee-dot { color: var(--rose); }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 6rem; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300; line-height: 1.15; color: var(--plum);
+  }
+  .section-title em { font-style: italic; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--mist); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .about-image-wrap { position: relative; }
+  .about-img-box {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(160deg, var(--lavender), var(--blush));
+    border-radius: 2px; position: relative; overflow: hidden;
+  }
+  .about-img-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 30% 40%, rgba(196,127,160,0.3) 0%, transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(107,58,107,0.2) 0%, transparent 40%);
+  }
+  .about-img-text {
+    position: absolute; bottom: 2rem; left: 2rem; right: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-style: italic; font-weight: 300;
+    color: rgba(107,58,107,0.5); line-height: 1.2;
+  }
+  .about-accent {
+    position: absolute; top: -1.5rem; right: -1.5rem;
+    width: 100px; height: 100px;
+    border: 1px solid var(--rose); border-radius: 50%;
+    opacity: 0.4;
+  }
+  .about-text p {
+    font-size: 1rem; font-weight: 300; line-height: 1.9;
+    color: var(--mid); margin-bottom: 1.5rem;
+  }
+  .about-stats { display: flex; gap: 3rem; margin-top: 2.5rem; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 300; color: var(--plum); display: block;
+  }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--light); }
+
+  /* ── PRODUCTS ── */
+  #products { background: var(--cream); }
+  .products-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; }
+  .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .product-card {
+    position: relative; cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .product-card:hover { transform: translateY(-8px); }
+  .product-img {
+    width: 100%; aspect-ratio: 3/4; border-radius: 2px;
+    position: relative; overflow: hidden; margin-bottom: 1.2rem;
+  }
+  .product-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .product-card:hover .product-bg { transform: scale(1.05); }
+  .bg-shell {
+    background: linear-gradient(145deg, #E8D5F0 0%, #C9A8CC 40%, #A67EA6 100%);
+  }
+  .bg-bag {
+    background: linear-gradient(145deg, #F2D7E3 0%, #D4A0B5 40%, #B8728A 100%);
+  }
+  .bg-stone {
+    background: linear-gradient(145deg, #EDE0F5 0%, #C5A8D4 40%, #9B6FA6 100%);
+  }
+  .bg-keychain {
+    background: linear-gradient(145deg, #F5E0ED 0%, #D8A8C4 40%, #C07099 100%);
+  }
+
+  .product-icon {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 4rem; opacity: 0.6;
+  }
+  .product-tag {
+    position: absolute; top: 1rem; right: 1rem;
+    background: white; padding: 0.3rem 0.8rem;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--plum); border-radius: 20px;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400; color: var(--ink); margin-bottom: 0.3rem;
+  }
+  .product-desc { font-size: 0.8rem; color: var(--light); font-weight: 300; }
+
+  /* ── SHOP CTA ── */
+  #shop {
+    background: var(--plum); color: white;
+    text-align: center; padding: 6rem;
+  }
+  #shop .section-label { color: var(--rose); }
+  #shop .section-title { color: white; margin-bottom: 1rem; }
+  #shop .section-title em { color: var(--blush); }
+  #shop p { color: rgba(255,255,255,0.65); font-weight: 300; margin-bottom: 3rem; font-size: 1rem; line-height: 1.8; }
+  .shop-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  .btn-shop {
+    padding: 1rem 2.5rem; text-decoration: none;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; border-radius: 1px;
+    transition: all 0.3s;
+  }
+  .btn-etsy { background: var(--rose); color: white; }
+  .btn-etsy:hover { background: #d490b0; transform: translateY(-2px); }
+  .btn-ebay { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.4); }
+  .btn-ebay:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+
+  /* ── CONTACT / SOCIAL ── */
+  #contact { background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+  .contact-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-style: italic; color: var(--rose);
+    margin-top: 1.5rem; margin-bottom: 2rem;
+  }
+  .contact-text { font-size: 0.95rem; font-weight: 300; color: var(--mid); line-height: 1.9; margin-bottom: 2rem; }
+  .social-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .social-link {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none; color: var(--plum);
+    font-size: 0.85rem; letter-spacing: 0.1em;
+    padding: 1rem 1.5rem;
+    border: 1px solid rgba(107,58,107,0.15);
+    transition: all 0.3s;
+  }
+  .social-link:hover { background: var(--mist); border-color: var(--rose); transform: translateX(6px); }
+  .social-icon { font-size: 1.3rem; }
+  .social-name { font-weight: 500; }
+  .social-handle { font-size: 0.75rem; color: var(--light); margin-left: auto; }
+
+  .newsletter-box {
+    background: var(--mist); padding: 3rem;
+    border-left: 3px solid var(--rose);
+  }
+  .newsletter-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; color: var(--plum); margin-bottom: 0.8rem;
+  }
+  .newsletter-box p { font-size: 0.9rem; color: var(--mid); font-weight: 300; line-height: 1.7; margin-bottom: 2rem; }
+  .newsletter-form { display: flex; flex-direction: column; gap: 1rem; }
+  .newsletter-form input {
+    padding: 0.9rem 1.2rem; border: 1px solid rgba(107,58,107,0.2);
+    background: white; font-family: 'Jost', sans-serif;
+    font-size: 0.85rem; color: var(--ink); outline: none;
+    transition: border-color 0.3s;
+  }
+  .newsletter-form input:focus { border-color: var(--rose); }
+  .newsletter-form input::placeholder { color: var(--light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.5);
+    padding: 2.5rem 6rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; letter-spacing: 0.08em;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 300; color: var(--blush); letter-spacing: 0.1em;
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--rose); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 2rem 3rem; }
+    .hero-right { height: 50vh; }
+    section { padding: 4rem 2rem; }
+    #about, #contact { grid-template-columns: 1fr; gap: 3rem; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem; }
+    #shop { padding: 4rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">IrisWyn</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Collections</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Handcrafted with soul</p>
+    <h1 class="hero-title">
+      Made by hand,<br>
+      <em>worn with</em><br>
+      intention.
+    </h1>
+    <p class="hero-sub">Each piece from IrisWyn is slow-made — shells gathered, beads strung, stones smoothed — carrying a quiet energy you can feel.</p>
+    <div class="btn-group">
+      <a href="#shop" class="btn-primary">Shop Now</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+    <div class="hero-visual-text">IrisWyn</div>
+    <div class="floating-tag tag1">
+      <span>🐚</span> Shell Mirror
+    </div>
+    <div class="floating-tag tag2">
+      <span>🪨</span> Worry Stone
+    </div>
+    <div class="floating-tag tag3">
+      <span>✨</span> Beaded Bag
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Handmade with love</span>
+    <span class="marquee-dot">◆</span>
+    <span class="marquee-item">Shell mirrors</span>
+    <span class="marquee-dot">◆</span>
+    <span class="marquee-item">Beaded bags</span>
+    <span class="marquee-dot">◆</span>
+    <span class="marquee-item">Worry stones</span>
+    <span class="marquee-dot">◆</span>
+    <span class="marquee-item">Keychains</span>
+    <span class="marquee-dot">◆</span>
+    <span class="marquee-item">Ships worldwide</span>
+    <span class="marquee-dot">◆</span>
+    <span class="marquee-item">Handmade with love</span>
+    <span class="marquee-dot">◆</span>
+    <span class="marquee-item">Shell mirrors</span>
+    <span class="marquee-dot">◆</span>
+    <span class="marquee-item">Beaded bags</span>
+    <span class="marquee-dot">◆</span>
+    <span class="marquee-item">Worry stones</span>
+    <span class="marquee-dot">◆</span>
+    <span class="marquee-item">Keychains</span>
+    <span class="marquee-dot">◆</span>
+    <span class="marquee-item">Ships worldwide</span>
+    <span class="marquee-dot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-image-wrap reveal">
+    <div class="about-img-box">
+      <div class="about-img-pattern"></div>
+      <div class="about-img-text">crafted<br>slowly,<br>with care.</div>
+    </div>
+    <div class="about-accent"></div>
+  </div>
+  <div class="about-text reveal">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">Every piece<br>tells a <em>story.</em></h2>
+    <br>
+    <p>IrisWyn began with a handful of shells and a quiet afternoon. What started as a personal ritual — working with hands, slowing down — became something others wanted to hold.</p>
+    <p>Each item is made one at a time, with care and intention. No factories. No shortcuts. Just materials, hands, and time.</p>
+    <div class="about-stats">
+      <div>
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Handmade</span>
+      </div>
+      <div>
+        <span class="stat-num">4</span>
+        <span class="stat-label">Collections</span>
+      </div>
+      <div>
+        <span class="stat-num">∞</span>
+        <span class="stat-label">Made with love</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header reveal">
+    <div>
+      <p class="section-label">Collections</p>
+      <h2 class="section-title">Our <em>handcrafted</em><br>pieces</h2>
+    </div>
+    <a href="#shop" class="btn-outline">View All on Etsy</a>
+  </div>
+  <div class="product-grid">
+    <div class="product-card reveal">
+      <div class="product-img">
+        <div class="product-bg bg-shell"></div>
+        <div class="product-icon">🐚</div>
+        <span class="product-tag">New</span>
+      </div>
+      <h3 class="product-name">Shell Mirror</h3>
+      <p class="product-desc">Ocean-collected shells, hand-arranged</p>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img">
+        <div class="product-bg bg-bag"></div>
+        <div class="product-icon">👜</div>
+        <span class="product-tag">Popular</span>
+      </div>
+      <h3 class="product-name">Beaded Bag</h3>
+      <p class="product-desc">Seed beads strung with patience</p>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img">
+        <div class="product-bg bg-stone"></div>
+        <div class="product-icon">🪨</div>
+        <span class="product-tag">Healing</span>
+      </div>
+      <h3 class="product-name">Worry Stone</h3>
+      <p class="product-desc">Smooth stones for calm moments</p>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img">
+        <div class="product-bg bg-keychain"></div>
+        <div class="product-icon">🔑</div>
+        <span class="product-tag">Gift</span>
+      </div>
+      <h3 class="product-name">Keychain</h3>
+      <p class="product-desc">Little charms for everyday magic</p>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP CTA -->
+<section id="shop">
+  <p class="section-label">Find Us</p>
+  <h2 class="section-title">Shop <em>IrisWyn</em></h2>
+  <p>Every piece is listed on Etsy and eBay.<br>Free shipping on orders over $35.</p>
+  <div class="shop-buttons">
+    <a href="https://etsy.com/shop/IrisWyn" class="btn-shop btn-etsy" target="_blank">Shop on Etsy</a>
+    <a href="https://ebay.com" class="btn-shop btn-ebay" target="_blank">Shop on eBay</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <p class="section-label">Connect</p>
+    <h2 class="section-title">Let's stay<br><em>in touch.</em></h2>
+    <p class="contact-tagline">"Beautiful things take time."</p>
+    <p class="contact-text">Follow the journey on Instagram and TikTok — behind-the-scenes, new pieces, and the quiet process of making things by hand.</p>
+    <div class="social-links">
+      <a href="https://instagram.com/iriswyn" class="social-link" target="_blank">
+        <span class="social-icon">📸</span>
+        <span class="social-name">Instagram</span>
+        <span class="social-handle">@iriswyn</span>
+      </a>
+      <a href="https://tiktok.com/@iriswyn" class="social-link" target="_blank">
+        <span class="social-icon">🎵</span>
+        <span class="social-name">TikTok</span>
+        <span class="social-handle">@iriswyn</span>
+      </a>
+      <a href="https://pinterest.com/iriswyn" class="social-link" target="_blank">
+        <span class="social-icon">📌</span>
+        <span class="social-name">Pinterest</span>
+        <span class="social-handle">@iriswyn</span>
+      </a>
+    </div>
+  </div>
+  <div class="newsletter-box reveal">
+    <h3>Join the<br>IrisWyn circle.</h3>
+    <p>Be first to know about new collections, restocks, and the occasional behind-the-scenes story.</p>
+    <div class="newsletter-form">
+      <input type="text" placeholder="Your name">
+      <input type="email" placeholder="Your email address">
+      <button type="button" class="btn-primary" style="border:none;cursor:pointer;">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">IrisWyn</span>
+  <span>© 2026 IrisWyn. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#products">Collections</a>
+    <a href="#shop">Shop</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
